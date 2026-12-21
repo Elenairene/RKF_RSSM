@@ -1,130 +1,130 @@
 [
  {
   "idx": 0,
-  "name": "cfn_aug_cam3_036.tar",
-  "tag": "navi-1222-031235-00",
-  "drive_id": "1gpYNYxbXyP_2y58ZwYVPKE0WSC4au1op",
-  "bytes": 6430095360,
-  "sha256": "5ef904a6fc9cf8fe5d873676335dde33ed7cefabc8987a5ee26c760c0c098152"
+  "name": "cfn_aug_cam3_014.tar",
+  "tag": "navi-1222-031630-00",
+  "drive_id": "1FTZMQZ2hRzhRAlvGg8T8IIKpDt4hje2H",
+  "bytes": 6322882560,
+  "sha256": "f963b0910505a7c5706c5585a029a15791ffa35c61d342bfc8dd059110bffe17"
  },
  {
   "idx": 1,
-  "name": "safety_gt_navtrain_000.tar",
-  "tag": "navi-1222-031235-01",
-  "drive_id": "1SR8IzEV3ICFWDobpUQsAgTnIlxMWDYie",
-  "bytes": 6433003520,
-  "sha256": "0bb7b472b8777060fcd8b6212a39e3abc128ed66eddb21430a6b70e39558cd79"
+  "name": "cfn_aug_cam3_008.tar",
+  "tag": "navi-1222-031630-01",
+  "drive_id": "13ADtXX_jX7eDcwvWlAYjDNB7mCgmKr_9",
+  "bytes": 6323804160,
+  "sha256": "a7968ab6bf52f50ee59758556c1cf4a162f0191a8e5c133607ee465ab9200978"
  },
  {
   "idx": 2,
-  "name": "cfn_aug_cam3_000.tar",
-  "tag": "navi-1222-031235-02",
-  "drive_id": "1yIvByrgP0wnHjPbDONJP0b3PwHOFkwZ6",
-  "bytes": 6434150400,
-  "sha256": "c9862b0b2fb0eab0c909b5acc6184a07218775ba4ef6a722aefe6f8ae7a96b51"
+  "name": "cfn_aug_cam3_004.tar",
+  "tag": "navi-1222-031630-02",
+  "drive_id": "1jDzk_kpJFo6NoSrWLJRdPR9D50Dd6kvl",
+  "bytes": 6329548800,
+  "sha256": "4eca2d25611b4a6d30c454f25b21542fd218488fc7f3ffa1929e3d4b1219e19a"
  },
  {
   "idx": 3,
-  "name": "cfn_aug_cam3_031.tar",
-  "tag": "navi-1222-031235-03",
-  "drive_id": "1xVM4BtBHOp6wb7nd9xCMOg9etwhywTEE",
-  "bytes": 6451261440,
-  "sha256": "f1fb72d91fb5ed4854f0e991efa93362f2bfdbed3ad98f6d2e04fa473bd191f9"
+  "name": "cfn_aug_cam3_019.tar",
+  "tag": "navi-1222-031630-03",
+  "drive_id": "1ZPM2gVISNoJ_4m4Y_sqkKy9fNePLDSnf",
+  "bytes": 6330327040,
+  "sha256": "d5a27030a1b0c1c57ae8a07014f002ad3a52059079e606278f921da7e46cce78"
  },
  {
   "idx": 4,
-  "name": "cfn_aug_cam3_038.tar",
-  "tag": "navi-1222-031235-04",
-  "drive_id": "1duLZqeCbllK5v0IvXT-kOglU1M1GLn5o",
-  "bytes": 6459248640,
-  "sha256": "7dfb78ea2473dd354c7dabbbe29a7f7edfd3525c04f57aa006e6fd86caecea95"
+  "name": "cfn_aug_cam3_016.tar",
+  "tag": "navi-1222-031630-04",
+  "drive_id": "1Bfihf7eWrVvMG8ODcBvkE7zNsri9qJy0",
+  "bytes": 6339256320,
+  "sha256": "8421988a3d7ee737daf2a08ceda9911fb37910f47ddb024ec1e6013ee032e633"
  },
  {
   "idx": 5,
-  "name": "cfn_aug_cam3_006.tar",
-  "tag": "navi-1222-031235-05",
-  "drive_id": "1u2a0lee_IRlNay3ymfn9lCN671XM-oTa",
-  "bytes": 6482472960,
-  "sha256": "0eae5b3e5bbbdbbe9aa963369143897462f739aa60badd54dd21032b926b8e6c"
+  "name": "cfn_aug_cam3_017.tar",
+  "tag": "navi-1222-031630-05",
+  "drive_id": "131JgM1cp82-lE7r6wVNv_dCha4CpWdg1",
+  "bytes": 6340782080,
+  "sha256": "2cc3365f8f308bdea04f5fc4c05b352529ad1b8ef81cd882141b68375e0b2683"
  },
  {
   "idx": 6,
-  "name": "safety_gt_navtrain_002.tar",
-  "tag": "navi-1222-031235-06",
-  "drive_id": "1JZWbCXGK83ajboAlMpA56WWJWVFckioJ",
-  "bytes": 6482647040,
-  "sha256": "ebf1925901754dba21762b5db4eae75953d0ec913f780faa9440c3ad418396e6"
+  "name": "cfn_aug_cam3_011.tar",
+  "tag": "navi-1222-031630-06",
+  "drive_id": "1ERzbHmjX5gZw6crUzMdYm_uJhOKxbc4G",
+  "bytes": 6344181760,
+  "sha256": "a3e9be2885ef9497e76ae36b9efa6f20e16ffd8a5d0272ab73f2d1bfc01122a6"
  },
  {
   "idx": 7,
-  "name": "cfn_aug_cam3_009.tar",
-  "tag": "navi-1222-031235-07",
-  "drive_id": "18gMe7ITCoW4gvcOyplG7iFNQmjB3h5Ki",
-  "bytes": 6506598400,
-  "sha256": "96663e366374d37bd9b061ce5ea8b0837e58a08f083df5c1d656f8bbd7be2d77"
+  "name": "cfn_aug_cam3_022.tar",
+  "tag": "navi-1222-031630-07",
+  "drive_id": "18hf5CzRNaeF0_ba4hqnIbqWvoAhoU4PH",
+  "bytes": 6348144640,
+  "sha256": "b363b083b367538abd8529e582775f602a80618e2afc0bd777b98827b7faedc2"
  },
  {
   "idx": 8,
-  "name": "safety_gt_navtrain_001.tar",
-  "tag": "navi-1222-031235-08",
-  "drive_id": "1Q5MSeaRhU3j_tbN-uuOsrkc_Tsk2IOgl",
-  "bytes": 6692413440,
-  "sha256": "3bcad778732969ee05a8099cfe3cc2631b7fd1eca1904d16cc1052e9c4960e23"
+  "name": "cfn_aug_cam3_013.tar",
+  "tag": "navi-1222-031630-08",
+  "drive_id": "1RiizNqkN2RxU57c-gMOQ2jOcQd4-gUi6",
+  "bytes": 6359388160,
+  "sha256": "0577b7ae3bb15c335be155469451e5056a005dfbf0af772ad803344c06e651fe"
  },
  {
   "idx": 9,
-  "name": "safety_gt_navtrain_003.tar",
-  "tag": "navi-1222-031235-09",
-  "drive_id": "1NSMwFe7sdCZ8WvLNzGHytu0uvhBOZpaQ",
-  "bytes": 6895933440,
-  "sha256": "38e2e162670cdf972eec199cf0449143b7de8e880a5b86cdbb09ee38aacf862d"
+  "name": "cfn_aug_cam3_037.tar",
+  "tag": "navi-1222-031630-09",
+  "drive_id": "1SAIsH5_1QsmlFFUL47nC0-W5K_EIEvxq",
+  "bytes": 6361282560,
+  "sha256": "a29a50b1f772e0ef730445a9e571e27ad8491fb61d8771071b8a8d6d8c97f14b"
  },
  {
   "idx": 10,
-  "name": "safety_gt_navtrain_004.tar",
-  "tag": "navi-1222-031235-10",
-  "drive_id": "1vscStSGZrOZZhVX79SUw4cmC1YlDoeBP",
-  "bytes": 7372789760,
-  "sha256": "b8ba96791271768160c53f32467b266ff62c78722fb886deeef64e3052164c53"
+  "name": "cfn_aug_cam3_024.tar",
+  "tag": "navi-1222-031630-10",
+  "drive_id": "1OUv2LwiyahEurabRrjrOlauf2FFqFTH7",
+  "bytes": 6366791680,
+  "sha256": "e613bed103752005c825c5699ab82b9a09c17ba4572f13ce13045ba0b38eae9c"
  },
  {
   "idx": 11,
-  "name": "safety_gt_cfn_aug_000.tar",
-  "tag": "navi-1222-031235-11",
-  "drive_id": "1loTAJa6bpbQEpS6G2aiAePfVnRAOjfXH",
-  "bytes": 7424727040,
-  "sha256": "6820d7780b037b9d80580805d3c8c050d0c3d131dcf84e416fb3870e23fbe168"
+  "name": "cfn_aug_cam3_039.tar",
+  "tag": "navi-1222-031630-11",
+  "drive_id": "1HkVBGGp_vH7CwD4ezP-sLVo2WMgx9H7B",
+  "bytes": 6372014080,
+  "sha256": "20a604fb1c148a95fa676d0680a0803c83de45f50a5b80fdf99e4e1b9b6b13cd"
  },
  {
   "idx": 12,
-  "name": "cfn_aug_cam3_027.tar",
-  "tag": "navi-1222-031235-12",
-  "drive_id": "14ftWj32--vP-J4oN2Qy7Fxm6TA096RVG",
-  "bytes": 6317547520,
-  "sha256": "06338978e26b51cb295f36f79b628bb29cc8b0458fca4b45e1bc720fca28eade"
+  "name": "cfn_aug_cam3_023.tar",
+  "tag": "navi-1222-031630-12",
+  "drive_id": "1o2DusF2pHcPGC7lH_j_ozrNAt-zTz7TD",
+  "bytes": 6381547520,
+  "sha256": "826be52b50d8aa632265520824e7b4d6d43996447a5b8b25bcc1f014891f8eec"
  },
  {
   "idx": 13,
-  "name": "cfn_aug_cam3_020.tar",
-  "tag": "navi-1222-031235-13",
-  "drive_id": "121bckAZLV7vxZ0PR5X24_WWxHzZdY1rB",
-  "bytes": 6317568000,
-  "sha256": "c3abb82eeb93b5b8d18fbc9f25a9904ecd19807e92e9777cdb94942d5c959072"
+  "name": "cfn_aug_cam3_021.tar",
+  "tag": "navi-1222-031630-13",
+  "drive_id": "1TgRJB4zKhIRxvEpZGVk1-_rMlG2duvwv",
+  "bytes": 6383697920,
+  "sha256": "2c298ba751fb4da8adbd582853830461791b4d7b748b5de9c1f590cc49f93370"
  },
  {
   "idx": 14,
-  "name": "cfn_aug_cam3_003.tar",
-  "tag": "navi-1222-031235-14",
-  "drive_id": "1JdV_n_p6Ppm7-XY3zUtIyEdCkFoYbAuS",
-  "bytes": 6322257920,
-  "sha256": "059e7c5bcbb9897a8910d21664378f1786f5241eccbac6261ee8d4e2f61de8e7"
+  "name": "cfn_aug_cam3_018.tar",
+  "tag": "navi-1222-031630-14",
+  "drive_id": "1ubj8kb8cVTBXaZ2ytOo3hdghHXWbQOac",
+  "bytes": 6399150080,
+  "sha256": "383ec4e256fbbbef24961e80a3760287fb4a78e2e60a8edd576dd96cb7dce484"
  },
  {
   "idx": 15,
-  "name": "cfn_aug_cam3_028.tar",
-  "tag": "navi-1222-031235-15",
-  "drive_id": "1jb3jbWXdTaFq2LIxt9iFYbQjxM5BQcjr",
-  "bytes": 6322739200,
-  "sha256": "71deec64b23ad3c7f9ad560fc5cbad9f05f65d4739affb03cf7942caa72dccfa"
+  "name": "cfn_aug_cam3_032.tar",
+  "tag": "navi-1222-031630-15",
+  "drive_id": "1ylZsOasX5-UMXOZjDeVyOSWMht_VMm-F",
+  "bytes": 6406758400,
+  "sha256": "a3b6de16ae8f961bcd96996a200c2c829cde407250ad82eb2aac53eaf9660a7f"
  }
 ]
