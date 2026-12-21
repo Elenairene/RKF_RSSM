@@ -1,9 +1,12 @@
 name: navi-relay
+concurrency:
+  group: navi-relay
+  cancel-in-progress: false
 on:
   push:
     branches: [navi-relay]
 permissions:
-  contents: read
+  contents: write
 jobs:
   prep:
     runs-on: ubuntu-latest
@@ -25,23 +28,21 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 16
-      matrix: ${{ fromJSON(needs.prep.outputs.matrix) }}
+      matrix:
+        include: ${{ fromJSON(needs.prep.outputs.matrix).include }}
     steps:
       - uses: actions/checkout@v4
-      - name: deps
-        run: |
-          df -h /
-          pip install -q --upgrade gdown
       - name: fetch-upload
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: Elenairene/RKF_RSSM
           NAME: ${{ matrix.name }}
+          TAG: ${{ matrix.tag }}
           DRIVE_ID: ${{ matrix.drive_id }}
           SHA: ${{ matrix.sha256 }}
           BYTES: ${{ matrix.bytes }}
-          CHUNK_BYTES: ${{ matrix.chunk_bytes }}
-          PUT_URLS: ${{ join(matrix.put_b64, ',') }}
-          MARKER_URL: ${{ matrix.marker_b64 }}
         run: |
+          set -e
           df -h /
-          python3 navi/uploader.py
+          python3 navi/release_uploader.py
           df -h /
