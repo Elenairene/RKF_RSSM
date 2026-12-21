@@ -30,7 +30,8 @@ def sha256(path):
 def put_file(url, path):
     r = subprocess.run(
         ["curl", "-sS", "--fail", "--retry", "5", "--retry-delay", "5",
-         "-T", path, url, "-w", "%{http_code} %{time_total}\\n", "-o", "/dev/null"],
+         "--connect-timeout", "30", "--max-time", "1500", "-H", "Expect:",
+         "-T", path, url, "-w", "%{http_code} %{time_total} %{speed_upload}\\n", "-o", "/dev/null"],
         capture_output=True, text=True)
     log("PUT", r.stdout.strip(), r.stderr.strip()[:300])
     if r.returncode != 0:
@@ -53,6 +54,16 @@ def main():
     ok = False
     err = ""
     t_start = time.time()
+
+    def stage(txt):
+        try:
+            with open("dl/stage.txt", "w") as f:
+                f.write("stage " + name + " " + txt + "\n")
+            subprocess.run(["curl", "-sS", "--max-time", "20", "-X", "PUT", "--data-binary", "@dl/stage.txt",
+                            marker_url, "-o", "/dev/null"], capture_output=True)
+        except Exception:
+            pass
+    stage("start")
     try:
         for attempt in range(1, 6):
             try:
@@ -89,6 +100,7 @@ def main():
         if got != want_sha:
             raise RuntimeError("sha256 %s != %s" % (got, want_sha))
         log("sha256 ok")
+        stage("sha-ok")
         n = len(put_urls)
         if n != math.ceil(size / chunk_bytes):
             raise RuntimeError("chunk count %d != %d" % (n, math.ceil(size / chunk_bytes)))
@@ -107,6 +119,7 @@ def main():
                     fout.write(b)
                     left -= len(b)
             t1 = time.time()
+            stage("chunk %d prep %.1fs" % (i, t1 - t0))
             put_file(url, tmp)
             t2 = time.time()
             log("chunk %d/%d %d bytes prep %.1fs put %.1fs" % (i + 1, n, length, t1 - t0, t2 - t1))
