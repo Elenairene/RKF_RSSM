@@ -1,0 +1,47 @@
+name: navi-relay
+on:
+  push:
+    branches: [navi-relay]
+permissions:
+  contents: read
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          jobs = json.load(open("navi/jobs.json"))
+          print("matrix=" + json.dumps({"include": jobs}))
+          PY
+  fetch:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.prep.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: |
+          df -h /
+          pip install -q --upgrade gdown
+      - name: fetch-upload
+        env:
+          NAME: ${{ matrix.name }}
+          DRIVE_ID: ${{ matrix.drive_id }}
+          SHA: ${{ matrix.sha256 }}
+          BYTES: ${{ matrix.bytes }}
+          CHUNK_BYTES: ${{ matrix.chunk_bytes }}
+          PUT_URLS: ${{ join(matrix.put_b64, ',') }}
+          MARKER_URL: ${{ matrix.marker_b64 }}
+        run: |
+          df -h /
+          python3 navi/uploader.py
+          df -h /
