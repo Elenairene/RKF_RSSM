@@ -1,130 +1,130 @@
 [
  {
   "idx": 0,
-  "name": "cfn_aug_cam3_links_000.tar",
-  "tag": "navi-1222-010450-00",
-  "drive_id": "1fnntKGSPtAAoccSLLlOValSvSvRDDisf",
-  "bytes": 2761574400,
-  "sha256": "cbbc633070c389ce7ff619be9c0c5ed026bcc1ebd2d0a0c1d590e3622f8d4ac0"
- },
- {
-  "idx": 1,
   "name": "cfn_aug_cam3_links_002.tar",
-  "tag": "navi-1222-010450-01",
+  "tag": "navi-1222-024838-00",
   "drive_id": "19xecWzcsRMIi0rlR40ZsHsULZ5bPVQDP",
   "bytes": 2775418880,
   "sha256": "1d1f1fd02b5a4eb029715cea75b403f30134eb3955b341731c2b6d3969ae43b7"
  },
  {
-  "idx": 2,
+  "idx": 1,
   "name": "safety_gt_navtrain_006.tar",
-  "tag": "navi-1222-010450-02",
+  "tag": "navi-1222-024838-01",
   "drive_id": "1ZSMfJZtx8-WrQSa562_HrpQ29vaF7fQb",
   "bytes": 2897920000,
   "sha256": "e83f7e3aece03b7d09d962ae7a83026bb280389113b5cc68618fa5baab5a0109"
  },
  {
-  "idx": 3,
+  "idx": 2,
   "name": "cfn_aug_cam3_040.tar",
-  "tag": "navi-1222-010450-03",
+  "tag": "navi-1222-024838-02",
   "drive_id": "1pBaIjH46EVBINfzmyx21OrtleeZC7plH",
   "bytes": 3999221760,
   "sha256": "75d2f446de667997ee9b2c77fae966dfb78fd3c7476ec9af5c2aac490fb57eed"
  },
  {
-  "idx": 4,
-  "name": "safety_gt_cfn_aug_001.tar",
-  "tag": "navi-1222-010450-04",
-  "drive_id": "1Sx_dxdvkDVuAO_-K7p5Hl5J0IWuotZTS",
-  "bytes": 4142346240,
-  "sha256": "385ef7dec2aca3945f6f7921fb4582b9eab41238be2360d4b41c9cb28841f48a"
- },
- {
-  "idx": 5,
-  "name": "cfn_aug_logs.tar",
-  "tag": "navi-1222-010450-05",
-  "drive_id": "1qeFJkkFvXAjw6l3g33qY5TRMoOgWXTLr",
-  "bytes": 4785592320,
-  "sha256": "556199b0cddc1879e66dbcfffc5152e07d6a5b06cae19bfb8a3ea21cc3d4ee18"
- },
- {
-  "idx": 6,
+  "idx": 3,
   "name": "cfn_aug_cam3_007.tar",
-  "tag": "navi-1222-010450-06",
+  "tag": "navi-1222-024838-03",
   "drive_id": "14bDTcWV_bEMm4pMJGYhrjCaxpMUEU3CM",
   "bytes": 6248642560,
   "sha256": "43ea645bee577f3910f3615991e4452dd17391d08bd1d94e12a9e71f06a2cec0"
  },
  {
-  "idx": 7,
-  "name": "cfn_aug_cam3_015.tar",
-  "tag": "navi-1222-010450-07",
-  "drive_id": "1tsTfA-0xfLj4wM_0sU3rEKSeMMzMgeYq",
-  "bytes": 6252032000,
-  "sha256": "c7efe656bd617ab6c682c0cb94bcbb7527b19214b15cd918109985676460d3e0"
- },
- {
-  "idx": 8,
-  "name": "cfn_aug_cam3_035.tar",
-  "tag": "navi-1222-010450-08",
-  "drive_id": "1PxvS6LPATle97T7_SUm0lnItY2QEpSEC",
-  "bytes": 6259353600,
-  "sha256": "1fdefeb7ba66cb4abe3cf8dbef1dc5d3a59ac65d2a5145943f50eed29d6b71f7"
- },
- {
-  "idx": 9,
-  "name": "cfn_aug_cam3_005.tar",
-  "tag": "navi-1222-010450-09",
-  "drive_id": "1vYBtiK8koaERLjL8z25Tmk9OC-zbNeHZ",
-  "bytes": 6260705280,
-  "sha256": "547797a1dc70439246f86eb3473e97c9b11175d67da63547bec6e4420d05a94a"
- },
- {
-  "idx": 10,
+  "idx": 4,
   "name": "cfn_aug_cam3_010.tar",
-  "tag": "navi-1222-010450-10",
+  "tag": "navi-1222-024838-04",
   "drive_id": "1AwSVXYbKz8b0KpqPfiv4d77mM3T0vMXK",
   "bytes": 6268037120,
   "sha256": "e3fb8b40110cb72a27886fc5634fc7b1cc3926e35eaec6ac764c0fd18e39f0ab"
  },
  {
-  "idx": 11,
+  "idx": 5,
   "name": "cfn_aug_cam3_030.tar",
-  "tag": "navi-1222-010450-11",
+  "tag": "navi-1222-024838-05",
   "drive_id": "1Zr25m2_By6rdc_Ec4bXFhGvcewH97OaE",
   "bytes": 6287595520,
   "sha256": "dd93eb8a7ad323eead83c4f9c96cb5d273fe9afa9928cc915af448dcb4e9c94a"
  },
  {
-  "idx": 12,
+  "idx": 6,
   "name": "cfn_aug_cam3_002.tar",
-  "tag": "navi-1222-010450-12",
+  "tag": "navi-1222-024838-06",
   "drive_id": "1afKhGSOtu7xs2vuDeMelx1e2bxTWodKh",
   "bytes": 6301235200,
   "sha256": "5e23c6fe508197f2e8773fdbf86bbe02a4d086f5dbf52f07da6c2924eac0803c"
  },
  {
-  "idx": 13,
+  "idx": 7,
   "name": "cfn_aug_cam3_026.tar",
-  "tag": "navi-1222-010450-13",
+  "tag": "navi-1222-024838-07",
   "drive_id": "1kcH8m8Ioc5JGxyjjzeeksbIEpciaHgS0",
   "bytes": 6307020800,
   "sha256": "e3c7ad7a374319a768e3b751d1bae9b1ff1825b7e2650419a516427be58fed94"
  },
  {
+  "idx": 8,
+  "name": "cfn_aug_cam3_027.tar",
+  "tag": "navi-1222-024838-08",
+  "drive_id": "14ftWj32--vP-J4oN2Qy7Fxm6TA096RVG",
+  "bytes": 6317547520,
+  "sha256": "06338978e26b51cb295f36f79b628bb29cc8b0458fca4b45e1bc720fca28eade"
+ },
+ {
+  "idx": 9,
+  "name": "cfn_aug_cam3_020.tar",
+  "tag": "navi-1222-024838-09",
+  "drive_id": "121bckAZLV7vxZ0PR5X24_WWxHzZdY1rB",
+  "bytes": 6317568000,
+  "sha256": "c3abb82eeb93b5b8d18fbc9f25a9904ecd19807e92e9777cdb94942d5c959072"
+ },
+ {
+  "idx": 10,
+  "name": "cfn_aug_cam3_003.tar",
+  "tag": "navi-1222-024838-10",
+  "drive_id": "1JdV_n_p6Ppm7-XY3zUtIyEdCkFoYbAuS",
+  "bytes": 6322257920,
+  "sha256": "059e7c5bcbb9897a8910d21664378f1786f5241eccbac6261ee8d4e2f61de8e7"
+ },
+ {
+  "idx": 11,
+  "name": "cfn_aug_cam3_028.tar",
+  "tag": "navi-1222-024838-11",
+  "drive_id": "1jb3jbWXdTaFq2LIxt9iFYbQjxM5BQcjr",
+  "bytes": 6322739200,
+  "sha256": "71deec64b23ad3c7f9ad560fc5cbad9f05f65d4739affb03cf7942caa72dccfa"
+ },
+ {
+  "idx": 12,
+  "name": "cfn_aug_cam3_014.tar",
+  "tag": "navi-1222-024838-12",
+  "drive_id": "1FTZMQZ2hRzhRAlvGg8T8IIKpDt4hje2H",
+  "bytes": 6322882560,
+  "sha256": "f963b0910505a7c5706c5585a029a15791ffa35c61d342bfc8dd059110bffe17"
+ },
+ {
+  "idx": 13,
+  "name": "cfn_aug_cam3_008.tar",
+  "tag": "navi-1222-024838-13",
+  "drive_id": "13ADtXX_jX7eDcwvWlAYjDNB7mCgmKr_9",
+  "bytes": 6323804160,
+  "sha256": "a7968ab6bf52f50ee59758556c1cf4a162f0191a8e5c133607ee465ab9200978"
+ },
+ {
   "idx": 14,
-  "name": "cfn_aug_cam3_034.tar",
-  "tag": "navi-1222-010450-14",
-  "drive_id": "1NH2vnf4pMQWuRGmgrQysz8dOHTh5HOyP",
-  "bytes": 6316533760,
-  "sha256": "23424182ff718802b1b3e74792881139becff1d6b739c327a5dc9ca54be9c9ff"
+  "name": "cfn_aug_cam3_004.tar",
+  "tag": "navi-1222-024838-14",
+  "drive_id": "1jDzk_kpJFo6NoSrWLJRdPR9D50Dd6kvl",
+  "bytes": 6329548800,
+  "sha256": "4eca2d25611b4a6d30c454f25b21542fd218488fc7f3ffa1929e3d4b1219e19a"
  },
  {
   "idx": 15,
-  "name": "cfn_aug_cam3_033.tar",
-  "tag": "navi-1222-010450-15",
-  "drive_id": "17FYtp7cB4tgWdv5m5xhrio2vXcIyitib",
-  "bytes": 6316718080,
-  "sha256": "f9fa1f08b71c18f57caac87b9dc3f2a2ab37b70ee919d558568e6f4d443117f8"
+  "name": "cfn_aug_cam3_019.tar",
+  "tag": "navi-1222-024838-15",
+  "drive_id": "1ZPM2gVISNoJ_4m4Y_sqkKy9fNePLDSnf",
+  "bytes": 6330327040,
+  "sha256": "d5a27030a1b0c1c57ae8a07014f002ad3a52059079e606278f921da7e46cce78"
  }
 ]

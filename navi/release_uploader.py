@@ -4,6 +4,7 @@ verify sha256, split into 400MiB parts and upload them + READY.txt to a GitHub r
 import hashlib, os, subprocess, sys, time
 
 PART = 400 * 1024 * 1024
+
 def log(*a): print(*a, flush=True)
 
 def sha256(path):
@@ -25,25 +26,35 @@ def main():
     want_sha = os.environ["SHA"]; want_bytes = int(os.environ["BYTES"])
     os.makedirs("dl", exist_ok=True)
     path = os.path.join("dl", name)
+    fail = os.path.join("dl", "FAIL.txt")
+    gh("release", "delete", tag, "--yes", "--cleanup-tag")
+    gh("release", "create", tag, "--target", "navi-relay",
+       "--title", f"navi relay {tag}", "--notes", f"temp relay {name} sha256 {want_sha} bytes {want_bytes}", check=True)
     ok = False
+    err = "unknown"
     for attempt in range(1, 6):
         url = f"https://drive.usercontent.google.com/download?id={drive_id}&export=download&confirm=t"
-        r = subprocess.run(["curl", "-L", "-sS", "--fail", "--retry", "3", "-o", path, url],
+        r = subprocess.run(["curl", "-L", "-sS", "--fail", "--retry", "2", "-o", path, url],
                            capture_output=True, text=True, timeout=1800)
-        log("curl rc", r.returncode, r.stderr[-300:])
+        log("curl rc", r.returncode, r.stderr[-200:])
         if r.returncode == 0 and os.path.exists(path):
             size = os.path.getsize(path); log("downloaded", name, size)
             if size == want_bytes:
                 got = sha256(path); log("sha", got)
                 if got == want_sha:
                     ok = True; break
-                log("sha mismatch")
+                log("sha mismatch"); err = "sha_mismatch"
             else:
-                log("size mismatch", size, want_bytes)
+                log("size mismatch", size, want_bytes); err = "size_%s" % size
+        else:
+            err = "curl_rc_%s" % r.returncode
         if os.path.exists(path): os.remove(path)
-        time.sleep(10)
+        time.sleep(15)
     if not ok:
-        log("DOWNLOAD FAILED", name); sys.exit(1)
+        open(fail, "w").write("fail %s %s\n" % (name, err))
+        gh("release", "upload", tag, fail, "--clobber")
+        log("DOWNLOAD FAILED", name, err)
+        sys.exit(1)
     prefix = os.path.join("dl", name + ".part")
     r = subprocess.run(["split", "-b", str(PART), "-d", "-a", "3", path, prefix],
                        capture_output=True, text=True)
@@ -52,15 +63,16 @@ def main():
     os.remove(path)
     parts = sorted(os.path.join("dl", f) for f in os.listdir("dl") if f.startswith(name + ".part"))
     log("parts", len(parts), [os.path.getsize(p) for p in parts])
-    gh("release", "delete", tag, "--yes", "--cleanup-tag")
-    gh("release", "create", tag, "--target", "navi-relay",
-       "--title", f"navi relay {tag}", "--notes", f"temp relay {name} sha256 {want_sha} bytes {want_bytes}", check=True)
     for p in parts:
-        for attempt in range(1, 5):
+        up_ok = False
+        for attempt in range(1, 6):
             r = gh("release", "upload", tag, p, "--clobber")
-            if r.returncode == 0: break
-            time.sleep(5)
-        else:
+            if r.returncode == 0:
+                up_ok = True; break
+            time.sleep(8)
+        if not up_ok:
+            open(fail, "w").write("fail %s upload_%s\n" % (name, os.path.basename(p)))
+            gh("release", "upload", tag, fail, "--clobber")
             log("UPLOAD FAILED", p); sys.exit(1)
     ready = os.path.join("dl", "READY.txt")
     with open(ready, "w") as f:
