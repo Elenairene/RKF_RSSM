@@ -57,16 +57,28 @@ def main():
         for attempt in range(1, 6):
             try:
                 t0 = time.time()
-                subprocess.run(["gdown", "--id", drive_id, "-O", path], check=True)
+                if attempt % 2 == 1:
+                    r = subprocess.run(["gdown", "--id", drive_id, "-O", path],
+                                       capture_output=True, text=True, timeout=3600)
+                    log("gdown rc", r.returncode, (r.stdout or "")[-800:], (r.stderr or "")[-800:])
+                    if r.returncode != 0:
+                        raise RuntimeError("gdown rc %d: %s" % (r.returncode, ((r.stderr or "") + (r.stdout or ""))[-600:]))
+                else:
+                    url = "https://drive.usercontent.google.com/download?id=%s&export=download&confirm=t" % drive_id
+                    r = subprocess.run(["curl", "-L", "-sS", "--fail", "-o", path, url],
+                                       capture_output=True, text=True, timeout=3600)
+                    log("curl rc", r.returncode, (r.stderr or "")[-800:])
+                    if r.returncode != 0:
+                        raise RuntimeError("curl rc %d: %s" % (r.returncode, (r.stderr or "")[-600:]))
                 t1 = time.time()
-                log("gdown ok %.1fs size %d" % (t1 - t0, os.path.getsize(path) if os.path.exists(path) else -1))
+                log("download ok %.1fs size %d" % (t1 - t0, os.path.getsize(path) if os.path.exists(path) else -1))
                 if os.path.exists(path) and os.path.getsize(path) == want_bytes:
                     break
-                err = "size mismatch after gdown: %s" % (
+                err = "size mismatch: %s" % (
                     os.path.getsize(path) if os.path.exists(path) else None)
             except Exception as e:  # noqa: BLE001
                 err = repr(e)
-                log("gdown attempt", attempt, "failed", err)
+                log("download attempt", attempt, "failed", err)
             if os.path.exists(path):
                 os.remove(path)
             time.sleep(10)
@@ -107,7 +119,7 @@ def main():
     try:
         mpath = os.path.join("dl", "marker.txt")
         with open(mpath, "w") as f:
-            f.write(("ok " if ok else "err ") + name + " " + err[:500] + "\n")
+            f.write(("ok " if ok else "err ") + name + " " + err[:1800] + "\n")
         r = subprocess.run(
             ["curl", "-sS", "--fail", "--retry", "5", "-X", "PUT", "--data-binary", "@" + mpath,
              marker_url, "-w", "%{http_code}\\n", "-o", "/dev/null"],
