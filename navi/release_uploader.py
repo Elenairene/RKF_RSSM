@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Download one NaviDrive archive from Google Drive on a GitHub Actions runner,
-verify sha256, split into <2GiB parts and upload to a GitHub release."""
+verify sha256, split into 400MiB parts and upload them + READY.txt to a GitHub release."""
 import hashlib, os, subprocess, sys, time
 
+PART = 400 * 1024 * 1024
 def log(*a): print(*a, flush=True)
 
 def sha256(path):
@@ -12,11 +13,17 @@ def sha256(path):
             h.update(b)
     return h.hexdigest()
 
+def gh(*args, check=False):
+    r = subprocess.run(["gh"] + list(args), capture_output=True, text=True)
+    log("gh", args[:2], r.returncode, (r.stdout or "")[-200:], (r.stderr or "")[-300:])
+    if check and r.returncode != 0:
+        raise RuntimeError("gh failed: " + r.stderr[-300:])
+    return r
+
 def main():
     name = os.environ["NAME"]; tag = os.environ["TAG"]; drive_id = os.environ["DRIVE_ID"]
     want_sha = os.environ["SHA"]; want_bytes = int(os.environ["BYTES"])
     os.makedirs("dl", exist_ok=True)
-    for f in os.listdir("dl"): os.remove(os.path.join("dl", f))
     path = os.path.join("dl", name)
     ok = False
     for attempt in range(1, 6):
@@ -37,31 +44,28 @@ def main():
         time.sleep(10)
     if not ok:
         log("DOWNLOAD FAILED", name); sys.exit(1)
-    # split into 1900 MiB parts
-    for f in os.listdir("dl"):
-        if f.endswith(".tar"): pass
-    parts_prefix = os.path.join("dl", name + ".part")
-    r = subprocess.run(["split", "-b", "1992294400", "-d", "-a", "2", path, parts_prefix],
+    prefix = os.path.join("dl", name + ".part")
+    r = subprocess.run(["split", "-b", str(PART), "-d", "-a", "3", path, prefix],
                        capture_output=True, text=True)
     if r.returncode != 0:
         log("split failed", r.stderr); sys.exit(1)
     os.remove(path)
     parts = sorted(os.path.join("dl", f) for f in os.listdir("dl") if f.startswith(name + ".part"))
     log("parts", len(parts), [os.path.getsize(p) for p in parts])
-    # recreate release
-    subprocess.run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], capture_output=True)
-    r = subprocess.run(["gh", "release", "create", tag, "--target", "navi-relay",
-                        "--title", f"navi relay {tag}", "--notes", f"temp relay {name} sha256 {want_sha} bytes {want_bytes}"],
-                       capture_output=True, text=True)
-    log("release create", r.returncode, r.stdout[-300:], r.stderr[-300:])
-    if r.returncode != 0:
-        subprocess.run(["gh", "release", "create", tag, "--target", "navi-relay",
-                        "--title", f"navi relay {tag}", "--notes", f"temp relay {name} sha256 {want_sha} bytes {want_bytes}"], check=True)
+    gh("release", "delete", tag, "--yes", "--cleanup-tag")
+    gh("release", "create", tag, "--target", "navi-relay",
+       "--title", f"navi relay {tag}", "--notes", f"temp relay {name} sha256 {want_sha} bytes {want_bytes}", check=True)
     for p in parts:
-        r = subprocess.run(["gh", "release", "upload", tag, p, "--clobber"], capture_output=True, text=True)
-        log("upload", os.path.basename(p), r.returncode, r.stdout[-200:], r.stderr[-300:])
-        if r.returncode != 0:
-            sys.exit(1)
+        for attempt in range(1, 5):
+            r = gh("release", "upload", tag, p, "--clobber")
+            if r.returncode == 0: break
+            time.sleep(5)
+        else:
+            log("UPLOAD FAILED", p); sys.exit(1)
+    ready = os.path.join("dl", "READY.txt")
+    with open(ready, "w") as f:
+        f.write(f"ok {name} {want_sha} {want_bytes}\n")
+    gh("release", "upload", tag, ready, "--clobber", check=True)
     log("DONE", name, tag)
 
 if __name__ == "__main__":
