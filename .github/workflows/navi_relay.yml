@@ -1,7 +1,4 @@
 name: navi-relay
-concurrency:
-  group: navi-relay
-  cancel-in-progress: false
 on:
   push:
     branches: [navi-relay]
