@@ -58,18 +58,18 @@ def main():
             try:
                 t0 = time.time()
                 if attempt % 2 == 1:
-                    r = subprocess.run(["gdown", "--id", drive_id, "-O", path],
-                                       capture_output=True, text=True, timeout=3600)
-                    log("gdown rc", r.returncode, (r.stdout or "")[-800:], (r.stderr or "")[-800:])
-                    if r.returncode != 0:
-                        raise RuntimeError("gdown rc %d: %s" % (r.returncode, ((r.stderr or "") + (r.stdout or ""))[-600:]))
-                else:
                     url = "https://drive.usercontent.google.com/download?id=%s&export=download&confirm=t" % drive_id
-                    r = subprocess.run(["curl", "-L", "-sS", "--fail", "-o", path, url],
-                                       capture_output=True, text=True, timeout=3600)
+                    r = subprocess.run(["curl", "-L", "-sS", "--fail", "--retry", "3", "-o", path, url],
+                                       capture_output=True, text=True, timeout=1800)
                     log("curl rc", r.returncode, (r.stderr or "")[-800:])
                     if r.returncode != 0:
                         raise RuntimeError("curl rc %d: %s" % (r.returncode, (r.stderr or "")[-600:]))
+                else:
+                    r = subprocess.run(["gdown", "--id", drive_id, "-O", path],
+                                       capture_output=True, text=True, timeout=900)
+                    log("gdown rc", r.returncode, (r.stdout or "")[-800:], (r.stderr or "")[-800:])
+                    if r.returncode != 0:
+                        raise RuntimeError("gdown rc %d: %s" % (r.returncode, ((r.stderr or "") + (r.stdout or ""))[-600:]))
                 t1 = time.time()
                 log("download ok %.1fs size %d" % (t1 - t0, os.path.getsize(path) if os.path.exists(path) else -1))
                 if os.path.exists(path) and os.path.getsize(path) == want_bytes:
