@@ -28,8 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 16
-      matrix:
-        include: ${{ fromJSON(needs.prep.outputs.matrix).include }}
+      matrix: ${{ fromJSON(needs.prep.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - name: fetch-upload
