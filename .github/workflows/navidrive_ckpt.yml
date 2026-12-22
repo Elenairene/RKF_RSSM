@@ -7,54 +7,33 @@ permissions:
 jobs:
   relay:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 330
     env:
       GH_REPO: Elenairene/RKF_RSSM
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - name: Install gdown
-        run: pip install -q gdown
-      - name: Probe Drive folder and download checkpoint
+      - name: Wait for Drive quota and download checkpoint
         run: |
           set -u
           mkdir -p dl
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-          curl -sL -A "$UA" -c dl/cj.txt -o dl/folder.html "https://drive.google.com/drive/folders/1zZ-XxEgsqZngm_aC5mawE78SPQEji7XQ" || true
-          ls -l dl/folder.html || true
-          grep -oE 'data-id="[^"]+"|navidrive[^"<]{0,60}|1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX' dl/folder.html | sort -u | head -50 || true
           ok=0
-          for i in $(seq 1 20); do
-            echo "=== attempt $i ==="
-            for mode in usercontent docs uc gdown; do
-              rm -f dl/navidrive_15ep.ckpt
-              case $mode in
-                usercontent) url="https://drive.usercontent.google.com/download?id=1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX&export=download&confirm=t";;
-                docs) url="https://docs.google.com/uc?export=download&id=1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX&confirm=t";;
-                uc) url="https://drive.google.com/uc?export=download&id=1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX&confirm=t";;
-                gdown) url="";;
-              esac
-              if [ "$mode" = gdown ]; then
-                gdown "https://drive.google.com/uc?id=1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX" -O dl/navidrive_15ep.ckpt > dl/last_gdown.txt 2>&1 || true
-              else
-                code=$(curl -L -sS -A "$UA" -b dl/cj.txt -c dl/cj.txt --retry 1 -w "%{http_code} %{size_download}" -o dl/navidrive_15ep.ckpt "$url" 2>dl/last_err.txt || echo curlfail)
-                echo "mode=$mode $code"
-              fi
-              if [ -s dl/navidrive_15ep.ckpt ] && echo "8089d2fd7d898ebbbb400d60ef44694928f2e2a0e477906814976017924f5c71  dl/navidrive_15ep.ckpt" | sha256sum -c -; then
-                ok=1; break 2
-              fi
-              if [ -s dl/navidrive_15ep.ckpt ] && head -c 200 dl/navidrive_15ep.ckpt | grep -qiE "quota|Too many|html"; then
-                echo "  quota/html page"; break
-              fi
-            done
+          for i in $(seq 1 100); do
+            echo "=== attempt $i $(date -u) ==="
             rm -f dl/navidrive_15ep.ckpt
-            sleep 45
+            code=$(curl -L -sS -A "$UA" --max-time 600 -w "%{http_code} %{size_download}" -o dl/navidrive_15ep.ckpt "https://drive.usercontent.google.com/download?id=1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX&export=download&confirm=t" 2>dl/err.txt || echo curlfail)
+            echo "curl $code"
+            if [ -s dl/navidrive_15ep.ckpt ] && echo "8089d2fd7d898ebbbb400d60ef44694928f2e2a0e477906814976017924f5c71  dl/navidrive_15ep.ckpt" | sha256sum -c -; then
+              ok=1; break
+            fi
+            rm -f dl/navidrive_15ep.ckpt
+            sleep 180
           done
           if [ "$ok" != 1 ]; then
-            echo "download failed, uploading diagnostics"
-            tar czf diag.tgz dl || true
+            echo "quota still blocked after loop"
             gh release delete navickpt-diag --yes --cleanup-tag 2>/dev/null || true
-            gh release create navickpt-diag --target navickpt-tmp --title "navickpt diag (temp)" --notes "diagnostics" || true
-            gh release upload navickpt-diag diag.tgz --clobber || true
+            echo "quota still blocked $(date -u)" > status.txt
+            gh release create navickpt-diag status.txt --target navickpt-tmp --title "navickpt diag (temp)" --notes "quota blocked" || true
             exit 1
           fi
           ls -l dl/navidrive_15ep.ckpt
