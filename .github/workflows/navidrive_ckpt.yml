@@ -1,0 +1,39 @@
+name: navidrive-ckpt-relay
+on:
+  push:
+    branches: [navickpt-tmp]
+permissions:
+  contents: write
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_REPO: Elenairene/RKF_RSSM
+    steps:
+      - name: Install gdown
+        run: pip install -q gdown
+      - name: Download NaviDrive checkpoint
+        run: |
+          for i in 1 2 3 4 5; do
+            gdown --id 1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX -O navidrive_15ep.ckpt && break
+            echo "retry $i"; sleep 20
+          done
+          test -s navidrive_15ep.ckpt
+          ls -l navidrive_15ep.ckpt
+          echo "8089d2fd7d898ebbbb400d60ef44694928f2e2a0e477906814976017924f5c71  navidrive_15ep.ckpt" | sha256sum -c -
+      - name: Split into release parts
+        run: |
+          split -b 1500M -d -a 2 navidrive_15ep.ckpt navidrive_15ep.ckpt.part
+          ls -lh navidrive_15ep.ckpt.part*
+          echo "$(wc -c < navidrive_15ep.ckpt)" > SIZE.txt
+          cat SIZE.txt
+      - name: Create release and upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete navickpt-ckpt --yes --cleanup-tag || true
+          gh release create navickpt-ckpt navidrive_15ep.ckpt.part* SIZE.txt --target navickpt-tmp \
+            --title "navidrive ckpt relay (temp)" --notes "NaviDrive 15ep checkpoint sha256 8089d2fd7d898ebbbb400d60ef44694928f2e2a0e477906814976017924f5c71"
+          echo "ok" > READY.txt
+          gh release upload navickpt-ckpt READY.txt --clobber
