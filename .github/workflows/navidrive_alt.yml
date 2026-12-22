@@ -1,0 +1,53 @@
+name: navidrive-alt-probe
+on:
+  push:
+    branches: [navickpt-alt]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_REPO: Elenairene/RKF_RSSM
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Probe alternate download routes
+        run: |
+          set -u
+          mkdir -p out
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+          curl -sL -A "$UA" -o out/folder.html "https://drive.google.com/drive/folders/1zZ-XxEgsqZngm_aC5mawE78SPQEji7XQ" || true
+          KEYS=$(grep -oE 'AIza[0-9A-Za-z_-]{35}' out/folder.html | sort -u)
+          echo "keys: $KEYS"
+          i=0
+          for k in $KEYS; do
+            i=$((i+1))
+            code=$(curl -sL --max-time 25 -o out/key_$i.bin -w "%{http_code} %{size_download}" "https://www.googleapis.com/drive/v3/files/1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX?alt=media&key=$k" 2>/dev/null || echo fail)
+            echo "key $i $k -> $code"; head -c 200 out/key_$i.bin | tr -d '\0' | head -c 200; echo
+          done
+          ID=1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX
+          FID=1APkE5bT_9U4Rsj6wKsX-ioKYr3o4Ctp6
+          for name in folderzip1 folderzip2 folderzip3; do
+            case $name in
+              folderzip1) url="https://drive.google.com/drive/folders/$FID/download";;
+              folderzip2) url="https://drive.google.com/uc?id=$FID&export=download&confirm=t";;
+              folderzip3) url="https://drive.usercontent.google.com/download?id=$FID&export=download&confirm=t";;
+            esac
+            code=$(curl -sL -A "$UA" --max-time 30 -r 0-2047 -o out/$name.bin -w "%{http_code} %{size_download}" "$url" 2>/dev/null || echo fail)
+            echo "$name -> $code"; head -c 120 out/$name.bin | tr -d '\0'; echo
+          done
+          for name in codetabs allorigins corsproxy jina; do
+            enc="https%3A%2F%2Fdrive.usercontent.google.com%2Fdownload%3Fid%3D$ID%26export%3Ddownload%26confirm%3Dt"
+            case $name in
+              codetabs) url="https://api.codetabs.com/v1/proxy?quest=$enc";;
+              allorigins) url="https://api.allorigins.win/raw?url=$enc";;
+              corsproxy) url="https://corsproxy.io/?$enc";;
+              jina) url="https://r.jina.ai/https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t";;
+            esac
+            code=$(curl -sL -A "$UA" --max-time 30 -r 0-2047 -o out/$name.bin -w "%{http_code} %{size_download}" "$url" 2>/dev/null || echo fail)
+            echo "$name -> $code"; head -c 160 out/$name.bin | tr -d '\0'; echo
+          done
+          tar czf out.tgz out
+          gh release delete navickpt-alt --yes --cleanup-tag 2>/dev/null || true
+          gh release create navickpt-alt out.tgz --target navickpt-alt --title "navidrive alt probe (temp)" --notes "alt probe"
