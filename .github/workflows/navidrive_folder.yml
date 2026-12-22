@@ -12,22 +12,23 @@ jobs:
       GH_REPO: Elenairene/RKF_RSSM
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - name: Fetch Drive checkpoints folder listing
+      - name: Probe Drive results subfolders
         run: |
           mkdir -p out
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-          curl -sL -A "$UA" -o out/ckpts.html "https://drive.google.com/drive/folders/1APkE5bT_9U4Rsj6wKsX-ioKYr3o4Ctp6" || true
-          ls -l out
+          for pair in "safety_gt 1vGYV7qKKt8W3ZBxwdb2S0tILpjPtREtu" "cfn_aug_images 1AyXqVCC-9wM3bJlXedZWCHaGd9jDDUkH"; do
+            set -- $pair
+            curl -sL -A "$UA" -o "out/$1.html" "https://drive.google.com/drive/folders/$2" || true
+          done
           python3 - <<'PY'
-          import re,html
-          s=open('out/ckpts.html',errors='replace').read()
-          print('len',len(s))
-          for m in re.finditer(r'<tr[^>]*data-id="([0-9A-Za-z_-]{20,50})"[^>]*>(.*?)</tr>', s, re.S):
-              fid, block = m.group(1), m.group(2)
-              txt = re.sub(r'<[^>]+>',' ',block)
-              txt = html.unescape(re.sub(r'\s+',' ',txt)).strip()
-              print(fid, '|', txt[:300])
-          print('titles', sorted(set(re.findall(r'navidrive[^"<]{0,80}|15ep[^"<]{0,60}|ckpt[^"<]{0,60}', s, re.I)))[:40])
+          import re,html,glob
+          for fn in sorted(glob.glob('out/*.html')):
+              s=open(fn,errors='replace').read()
+              print('==',fn,len(s))
+              for m in re.finditer(r'<tr[^>]*data-id="([0-9A-Za-z_-]{20,50})"[^>]*>(.*?)</tr>', s, re.S):
+                  fid, block = m.group(1), m.group(2)
+                  txt = html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',block))).strip()
+                  print(fid, '|', txt[:200])
           PY
           tar czf out.tgz out
           gh release delete navickpt-folder --yes --cleanup-tag 2>/dev/null || true
