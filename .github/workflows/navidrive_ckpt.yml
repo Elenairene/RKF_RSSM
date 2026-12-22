@@ -19,27 +19,30 @@ jobs:
           set -u
           mkdir -p dl
           ok=0
-          for i in 1 2 3 4 5 6; do
+          for i in 1 2 3 4 5 6 7 8; do
             echo "=== attempt $i ==="
             if [ $((i % 2)) -eq 1 ]; then
-              curl -L -sS --retry 2 -o dl/navidrive_15ep.ckpt "https://drive.usercontent.google.com/download?id=1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX&export=download&confirm=t" 2>dl/err_$i.txt || true
+              code=$(curl -L -sS --retry 2 -w "%{http_code} %{size_download}" -o dl/navidrive_15ep.ckpt "https://drive.usercontent.google.com/download?id=1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX&export=download&confirm=t" 2>dl/err_$i.txt || echo "curlfail")
+              echo "curl $code" | tee dl/curl_$i.txt
             else
-              gdown --id 1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX -O dl/navidrive_15ep.ckpt > dl/gdown_$i.txt 2>&1 || true
+              gdown "https://drive.google.com/uc?id=1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX" -O dl/navidrive_15ep.ckpt > dl/gdown_$i.txt 2>&1 || true
+              tail -5 dl/gdown_$i.txt
             fi
             ls -l dl/navidrive_15ep.ckpt 2>&1 || true
             if [ -s dl/navidrive_15ep.ckpt ] && echo "8089d2fd7d898ebbbb400d60ef44694928f2e2a0e477906814976017924f5c71  dl/navidrive_15ep.ckpt" | sha256sum -c -; then
               ok=1; break
             fi
-            head -c 2000 dl/navidrive_15ep.ckpt > dl/head_$i.txt 2>/dev/null || true
+            if [ -s dl/navidrive_15ep.ckpt ]; then head -c 1000 dl/navidrive_15ep.ckpt > dl/head_$i.txt 2>/dev/null || true; fi
             rm -f dl/navidrive_15ep.ckpt
             sleep 10
           done
           if [ "$ok" != 1 ]; then
             echo "download failed, uploading diagnostics"
             ls -l dl
+            tar czf diag.tgz dl || true
             gh release delete navickpt-diag --yes --cleanup-tag 2>/dev/null || true
             gh release create navickpt-diag --target navickpt-tmp --title "navickpt diag (temp)" --notes "diagnostics" || true
-            gh release upload navickpt-diag dl/* --clobber || true
+            gh release upload navickpt-diag diag.tgz --clobber || true
             exit 1
           fi
           ls -l dl/navidrive_15ep.ckpt
