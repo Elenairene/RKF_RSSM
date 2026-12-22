@@ -12,20 +12,22 @@ jobs:
       GH_REPO: Elenairene/RKF_RSSM
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - name: Fetch Drive folder listing
+      - name: Fetch Drive checkpoints folder listing
         run: |
           mkdir -p out
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-          curl -sL -A "$UA" -o out/folder.html "https://drive.google.com/drive/folders/1zZ-XxEgsqZngm_aC5mawE78SPQEji7XQ" || true
-          curl -sL -A "$UA" -o out/file_view.html "https://drive.google.com/file/d/1b6Dts6fxUEzNhiGSmLF9qmNZ9C5NO_zX/view" || true
+          curl -sL -A "$UA" -o out/ckpts.html "https://drive.google.com/drive/folders/1APkE5bT_9U4Rsj6wKsX-ioKYr3o4Ctp6" || true
           ls -l out
           python3 - <<'PY'
-          import re,json
-          for fn in ['out/folder.html','out/file_view.html']:
-              s=open(fn,errors='replace').read()
-              print('==',fn,len(s))
-              print('ids', sorted(set(re.findall(r'"([0-9A-Za-z_-]{25,45})"', s)))[:80])
-              print('titles', sorted(set(re.findall(r'navidrive[^"<]{0,80}|15ep[^"<]{0,40}|ckpt[^"<]{0,40}', s, re.I)))[:40])
+          import re,html
+          s=open('out/ckpts.html',errors='replace').read()
+          print('len',len(s))
+          for m in re.finditer(r'<tr[^>]*data-id="([0-9A-Za-z_-]{20,50})"[^>]*>(.*?)</tr>', s, re.S):
+              fid, block = m.group(1), m.group(2)
+              txt = re.sub(r'<[^>]+>',' ',block)
+              txt = html.unescape(re.sub(r'\s+',' ',txt)).strip()
+              print(fid, '|', txt[:300])
+          print('titles', sorted(set(re.findall(r'navidrive[^"<]{0,80}|15ep[^"<]{0,60}|ckpt[^"<]{0,60}', s, re.I)))[:40])
           PY
           tar czf out.tgz out
           gh release delete navickpt-folder --yes --cleanup-tag 2>/dev/null || true
