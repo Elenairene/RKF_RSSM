@@ -2,7 +2,7 @@
  {
   "idx": 0,
   "name": "safety_gt_navtrain_003.tar",
-  "tag": "navi-1223-092355-00",
+  "tag": "navi-1223-093712-00",
   "drive_id": "1NSMwFe7sdCZ8WvLNzGHytu0uvhBOZpaQ",
   "bytes": 6895933440,
   "sha256": "38e2e162670cdf972eec199cf0449143b7de8e880a5b86cdbb09ee38aacf862d"
@@ -10,7 +10,7 @@
  {
   "idx": 1,
   "name": "cfn_aug_cam3_030.tar",
-  "tag": "navi-1223-092355-01",
+  "tag": "navi-1223-093712-01",
   "drive_id": "1Zr25m2_By6rdc_Ec4bXFhGvcewH97OaE",
   "bytes": 6287595520,
   "sha256": "dd93eb8a7ad323eead83c4f9c96cb5d273fe9afa9928cc915af448dcb4e9c94a"
@@ -18,7 +18,7 @@
  {
   "idx": 2,
   "name": "cfn_aug_cam3_002.tar",
-  "tag": "navi-1223-092355-02",
+  "tag": "navi-1223-093712-02",
   "drive_id": "1afKhGSOtu7xs2vuDeMelx1e2bxTWodKh",
   "bytes": 6301235200,
   "sha256": "5e23c6fe508197f2e8773fdbf86bbe02a4d086f5dbf52f07da6c2924eac0803c"
@@ -26,7 +26,7 @@
  {
   "idx": 3,
   "name": "cfn_aug_cam3_026.tar",
-  "tag": "navi-1223-092355-03",
+  "tag": "navi-1223-093712-03",
   "drive_id": "1kcH8m8Ioc5JGxyjjzeeksbIEpciaHgS0",
   "bytes": 6307020800,
   "sha256": "e3c7ad7a374319a768e3b751d1bae9b1ff1825b7e2650419a516427be58fed94"
@@ -34,7 +34,7 @@
  {
   "idx": 4,
   "name": "cfn_aug_cam3_013.tar",
-  "tag": "navi-1223-092355-04",
+  "tag": "navi-1223-093712-04",
   "drive_id": "1RiizNqkN2RxU57c-gMOQ2jOcQd4-gUi6",
   "bytes": 6359388160,
   "sha256": "0577b7ae3bb15c335be155469451e5056a005dfbf0af772ad803344c06e651fe"
@@ -42,7 +42,7 @@
  {
   "idx": 5,
   "name": "cfn_aug_cam3_021.tar",
-  "tag": "navi-1223-092355-05",
+  "tag": "navi-1223-093712-05",
   "drive_id": "1TgRJB4zKhIRxvEpZGVk1-_rMlG2duvwv",
   "bytes": 6383697920,
   "sha256": "2c298ba751fb4da8adbd582853830461791b4d7b748b5de9c1f590cc49f93370"
@@ -50,7 +50,7 @@
  {
   "idx": 6,
   "name": "cfn_aug_cam3_018.tar",
-  "tag": "navi-1223-092355-06",
+  "tag": "navi-1223-093712-06",
   "drive_id": "1ubj8kb8cVTBXaZ2ytOo3hdghHXWbQOac",
   "bytes": 6399150080,
   "sha256": "383ec4e256fbbbef24961e80a3760287fb4a78e2e60a8edd576dd96cb7dce484"
@@ -58,7 +58,7 @@
  {
   "idx": 7,
   "name": "safety_gt_navtrain_002.tar",
-  "tag": "navi-1223-092355-07",
+  "tag": "navi-1223-093712-07",
   "drive_id": "1JZWbCXGK83ajboAlMpA56WWJWVFckioJ",
   "bytes": 6482647040,
   "sha256": "ebf1925901754dba21762b5db4eae75953d0ec913f780faa9440c3ad418396e6"
